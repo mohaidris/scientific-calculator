@@ -1,10 +1,11 @@
 
 #include <stdio.h>
 #include <math.h>
+#include <string.h>
 
 #define PI 3.14159265358979323846
 
-// Factorial function
+// Calculate factorial
 unsigned long long factorial(int n) {
     unsigned long long result = 1;
 
@@ -15,12 +16,47 @@ unsigned long long factorial(int n) {
     return result;
 }
 
+// Save calculation to history file
+void saveHistory(const char *operation, double result) {
+    FILE *file = fopen("history.txt", "a");
+
+    if (file == NULL) {
+        printf("Warning: Could not save calculation history.\n");
+        return;
+    }
+
+    fprintf(file, "%s = %.4lf\n", operation, result);
+
+    fclose(file);
+}
+
+// Display calculation history
+void showHistory() {
+    FILE *file = fopen("history.txt", "r");
+    char line[200];
+
+    if (file == NULL) {
+        printf("\nNo calculation history found.\n");
+        return;
+    }
+
+    printf("\n===== CALCULATION HISTORY =====\n");
+
+    while (fgets(line, sizeof(line), file)) {
+        printf("%s", line);
+    }
+
+    fclose(file);
+}
+
+// Main calculator program
 int main() {
     int choice;
     double num1, num2, result;
     double radians;
 
     printf("\n===== SCIENTIFIC CALCULATOR =====\n");
+
     printf("1. Addition (+)\n");
     printf("2. Subtraction (-)\n");
     printf("3. Multiplication (*)\n");
@@ -34,17 +70,27 @@ int main() {
     printf("11. Logarithm (log10)\n");
     printf("12. Natural Logarithm (ln)\n");
     printf("13. Factorial (n!)\n");
+    printf("14. View Calculation History\n");
     printf("0. Exit\n");
 
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+
+    if (scanf("%d", &choice) != 1) {
+        printf("Error: Invalid input!\n");
+        return 1;
+    }
 
     if (choice == 0) {
         printf("Exiting calculator...\n");
         return 0;
     }
 
-    if (choice < 1 || choice > 13) {
+    if (choice == 14) {
+        showHistory();
+        return 0;
+    }
+
+    if (choice < 1 || choice > 14) {
         printf("Invalid choice!\n");
         return 1;
     }
@@ -53,7 +99,11 @@ int main() {
     if (choice == 6 || (choice >= 8 && choice <= 13)) {
 
         printf("Enter a number: ");
-        scanf("%lf", &num1);
+
+        if (scanf("%lf", &num1) != 1) {
+            printf("Error: Invalid number!\n");
+            return 1;
+        }
 
         if (choice == 6) {
             if (num1 < 0) {
@@ -61,26 +111,33 @@ int main() {
             } else {
                 result = sqrt(num1);
                 printf("Square Root: %.4lf\n", result);
+                saveHistory("Square Root", result);
             }
         }
 
         else if (choice >= 8 && choice <= 10) {
+
             radians = num1 * PI / 180.0;
 
             if (choice == 8) {
                 result = sin(radians);
                 printf("Sine: %.4lf\n", result);
+                saveHistory("Sine", result);
             }
+
             else if (choice == 9) {
                 result = cos(radians);
                 printf("Cosine: %.4lf\n", result);
+                saveHistory("Cosine", result);
             }
+
             else {
                 if (fabs(cos(radians)) < 1e-12) {
                     printf("Error: Tangent is undefined!\n");
                 } else {
                     result = tan(radians);
                     printf("Tangent: %.4lf\n", result);
+                    saveHistory("Tangent", result);
                 }
             }
         }
@@ -91,6 +148,7 @@ int main() {
             } else {
                 result = log10(num1);
                 printf("Logarithm: %.4lf\n", result);
+                saveHistory("Logarithm", result);
             }
         }
 
@@ -100,6 +158,7 @@ int main() {
             } else {
                 result = log(num1);
                 printf("Natural Logarithm: %.4lf\n", result);
+                saveHistory("Natural Logarithm", result);
             }
         }
 
@@ -107,33 +166,48 @@ int main() {
             if (num1 < 0 || num1 > 170 || floor(num1) != num1) {
                 printf("Error: Enter a whole number between 0 and 170!\n");
             } else {
-                printf("Factorial: %.0f\n", (double)factorial((int)num1));
+                result = (double)factorial((int)num1);
+                printf("Factorial: %.0f\n", result);
+                saveHistory("Factorial", result);
             }
         }
 
         return 0;
     }
 
+    // Two-number operations
     printf("Enter first number: ");
-    scanf("%lf", &num1);
+
+    if (scanf("%lf", &num1) != 1) {
+        printf("Error: Invalid number!\n");
+        return 1;
+    }
 
     printf("Enter second number: ");
-    scanf("%lf", &num2);
+
+    if (scanf("%lf", &num2) != 1) {
+        printf("Error: Invalid number!\n");
+        return 1;
+    }
 
     switch (choice) {
+
         case 1:
             result = num1 + num2;
             printf("Result: %.2lf\n", result);
+            saveHistory("Addition", result);
             break;
 
         case 2:
             result = num1 - num2;
             printf("Result: %.2lf\n", result);
+            saveHistory("Subtraction", result);
             break;
 
         case 3:
             result = num1 * num2;
             printf("Result: %.2lf\n", result);
+            saveHistory("Multiplication", result);
             break;
 
         case 4:
@@ -142,12 +216,19 @@ int main() {
             } else {
                 result = num1 / num2;
                 printf("Result: %.2lf\n", result);
+                saveHistory("Division", result);
             }
             break;
 
         case 5:
             result = pow(num1, num2);
-            printf("Power: %.2lf\n", result);
+
+            if (!isfinite(result)) {
+                printf("Error: Invalid power calculation!\n");
+            } else {
+                printf("Power: %.2lf\n", result);
+                saveHistory("Power", result);
+            }
             break;
 
         case 7:
@@ -156,6 +237,7 @@ int main() {
             } else {
                 result = fmod(num1, num2);
                 printf("Remainder: %.2lf\n", result);
+                saveHistory("Modulus", result);
             }
             break;
     }

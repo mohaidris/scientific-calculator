@@ -1,0 +1,2 @@
+Addition = 30.0000
+Factorial = 120.0000
