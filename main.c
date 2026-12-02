@@ -4,6 +4,17 @@
 
 #define PI 3.14159265358979323846
 
+// Factorial function
+unsigned long long factorial(int n) {
+    unsigned long long result = 1;
+
+    for (int i = 1; i <= n; i++) {
+        result *= i;
+    }
+
+    return result;
+}
+
 int main() {
     int choice;
     double num1, num2, result;
@@ -22,6 +33,7 @@ int main() {
     printf("10. Tangent (tan)\n");
     printf("11. Logarithm (log10)\n");
     printf("12. Natural Logarithm (ln)\n");
+    printf("13. Factorial (n!)\n");
     printf("0. Exit\n");
 
     printf("\nEnter your choice: ");
@@ -32,13 +44,13 @@ int main() {
         return 0;
     }
 
-    if (choice < 1 || choice > 12) {
+    if (choice < 1 || choice > 13) {
         printf("Invalid choice!\n");
         return 1;
     }
 
     // Single-number operations
-    if (choice == 6 || (choice >= 8 && choice <= 12)) {
+    if (choice == 6 || (choice >= 8 && choice <= 13)) {
 
         printf("Enter a number: ");
         scanf("%lf", &num1);
@@ -88,6 +100,14 @@ int main() {
             } else {
                 result = log(num1);
                 printf("Natural Logarithm: %.4lf\n", result);
+            }
+        }
+
+        else if (choice == 13) {
+            if (num1 < 0 || num1 > 170 || floor(num1) != num1) {
+                printf("Error: Enter a whole number between 0 and 170!\n");
+            } else {
+                printf("Factorial: %.0f\n", (double)factorial((int)num1));
             }
         }
 
