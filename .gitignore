@@ -1,0 +1,11 @@
+# Compiled executables
+*.exe
+
+# Calculation history
+history.txt
+
+# Object files
+*.o
+
+# Temporary files
+*.tmp
