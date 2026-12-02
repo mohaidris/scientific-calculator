@@ -129,7 +129,7 @@ The application validates user input and handles common mathematical errors, inc
 ## Author
 mohamed idris
 
-idirsmohammed516@gmail.com
+idrismohammed516@gmail.com
 
 Developed as a C programming and software development project.
 
