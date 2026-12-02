@@ -20,6 +20,8 @@ int main() {
     printf("8. Sine (sin)\n");
     printf("9. Cosine (cos)\n");
     printf("10. Tangent (tan)\n");
+    printf("11. Logarithm (log10)\n");
+    printf("12. Natural Logarithm (ln)\n");
     printf("0. Exit\n");
 
     printf("\nEnter your choice: ");
@@ -30,47 +32,62 @@ int main() {
         return 0;
     }
 
-    if (choice < 1 || choice > 10) {
+    if (choice < 1 || choice > 12) {
         printf("Invalid choice!\n");
         return 1;
     }
 
-    // Square root
-    if (choice == 6) {
+    // Single-number operations
+    if (choice == 6 || (choice >= 8 && choice <= 12)) {
+
         printf("Enter a number: ");
         scanf("%lf", &num1);
 
-        if (num1 < 0) {
-            printf("Error: Negative number!\n");
-        } else {
-            result = sqrt(num1);
-            printf("Square Root: %.4lf\n", result);
-        }
-
-        return 0;
-    }
-
-    // Trigonometric operations
-    if (choice >= 8 && choice <= 10) {
-        printf("Enter angle in degrees: ");
-        scanf("%lf", &num1);
-
-        radians = num1 * PI / 180.0;
-
-        if (choice == 8) {
-            result = sin(radians);
-            printf("Sine: %.4lf\n", result);
-        }
-        else if (choice == 9) {
-            result = cos(radians);
-            printf("Cosine: %.4lf\n", result);
-        }
-        else {
-            if (fabs(cos(radians)) < 1e-12) {
-                printf("Error: Tangent is undefined at this angle!\n");
+        if (choice == 6) {
+            if (num1 < 0) {
+                printf("Error: Negative number!\n");
             } else {
-                result = tan(radians);
-                printf("Tangent: %.4lf\n", result);
+                result = sqrt(num1);
+                printf("Square Root: %.4lf\n", result);
+            }
+        }
+
+        else if (choice >= 8 && choice <= 10) {
+            radians = num1 * PI / 180.0;
+
+            if (choice == 8) {
+                result = sin(radians);
+                printf("Sine: %.4lf\n", result);
+            }
+            else if (choice == 9) {
+                result = cos(radians);
+                printf("Cosine: %.4lf\n", result);
+            }
+            else {
+                if (fabs(cos(radians)) < 1e-12) {
+                    printf("Error: Tangent is undefined!\n");
+                } else {
+                    result = tan(radians);
+                    printf("Tangent: %.4lf\n", result);
+                }
+            }
+        }
+
+        else if (choice == 11) {
+            if (num1 <= 0) {
+                printf("Error: Logarithm requires a positive number!\n");
+            } else {
+                result = log10(num1);
+                printf("Logarithm: %.4lf\n", result);
+            }
+        }
+
+        else if (choice == 12) {
+            if (num1 <= 0) {
+                printf("Error: Natural logarithm requires a positive number!\n");
+            } else {
+                result = log(num1);
+                printf("Natural Logarithm: %.4lf\n", result);
             }
         }
 
