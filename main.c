@@ -2,9 +2,12 @@
 #include <stdio.h>
 #include <math.h>
 
+#define PI 3.14159265358979323846
+
 int main() {
     int choice;
     double num1, num2, result;
+    double radians;
 
     printf("\n===== SCIENTIFIC CALCULATOR =====\n");
     printf("1. Addition (+)\n");
@@ -14,6 +17,9 @@ int main() {
     printf("5. Power (x^y)\n");
     printf("6. Square Root\n");
     printf("7. Modulus (%%)\n");
+    printf("8. Sine (sin)\n");
+    printf("9. Cosine (cos)\n");
+    printf("10. Tangent (tan)\n");
     printf("0. Exit\n");
 
     printf("\nEnter your choice: ");
@@ -24,20 +30,48 @@ int main() {
         return 0;
     }
 
-    if (choice < 1 || choice > 7) {
+    if (choice < 1 || choice > 10) {
         printf("Invalid choice!\n");
         return 1;
     }
 
+    // Square root
     if (choice == 6) {
         printf("Enter a number: ");
         scanf("%lf", &num1);
 
         if (num1 < 0) {
-            printf("Error: Cannot calculate square root of a negative number.\n");
+            printf("Error: Negative number!\n");
         } else {
             result = sqrt(num1);
-            printf("Square Root: %.2lf\n", result);
+            printf("Square Root: %.4lf\n", result);
+        }
+
+        return 0;
+    }
+
+    // Trigonometric operations
+    if (choice >= 8 && choice <= 10) {
+        printf("Enter angle in degrees: ");
+        scanf("%lf", &num1);
+
+        radians = num1 * PI / 180.0;
+
+        if (choice == 8) {
+            result = sin(radians);
+            printf("Sine: %.4lf\n", result);
+        }
+        else if (choice == 9) {
+            result = cos(radians);
+            printf("Cosine: %.4lf\n", result);
+        }
+        else {
+            if (fabs(cos(radians)) < 1e-12) {
+                printf("Error: Tangent is undefined at this angle!\n");
+            } else {
+                result = tan(radians);
+                printf("Tangent: %.4lf\n", result);
+            }
         }
 
         return 0;
@@ -81,7 +115,7 @@ int main() {
 
         case 7:
             if (num2 == 0) {
-                printf("Error: Modulus by zero is not allowed!\n");
+                printf("Error: Modulus by zero!\n");
             } else {
                 result = fmod(num1, num2);
                 printf("Remainder: %.2lf\n", result);
